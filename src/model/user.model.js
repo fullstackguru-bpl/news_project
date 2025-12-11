@@ -8,10 +8,6 @@ const userSchema = new mongoose.Schema(
       type:String,
       required: true
     },
-    countryCode: { 
-      type: String, 
-      required: true
-     },
     phoneNumber: {
       type: String,
       require: true,
@@ -35,20 +31,23 @@ const userSchema = new mongoose.Schema(
         message: "Invalid email format",
       },
     },
-    userType: {
-      type: String,
-      enum: ['User', 'Agent'],
-      required: true
-    },
-    otp: {
+    password: {
       type: String,
       default: ''
-
     },
-    otpExpires: {
-      type: Date
+    userType: {
+      type: String,
+      enum: ['Reporter', 'Reader','Admin'],
+      required: true
     },
-    
+    image: {
+      type: String,
+      default: ''
+    },
+    city: {
+      type: String,
+      default: ''
+    },
   },
   { timestamps: true }
 );

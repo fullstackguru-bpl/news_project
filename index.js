@@ -2,29 +2,30 @@ require("dotenv").config();
 console.log(process.env.PORT);
 
 const express = require("express");
+const multer = require('multer');
 const bodyParser = require("body-parser");
 const mongoDB = require("./src/Db/dbconfig");
 const app = express();
 const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
 
-// app.use(cors());
-
-const corsOptions = {
-  origin: 'http://localhost:3000',
-  credentials: true, 
-  exposedHeaders: ['x-auth-token'], 
-  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-  allowedHeaders: ['Content-Type', 'Authorization'], 
-};
-
-app.use(cors(corsOptions));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use(cors());
 
 app.use(bodyParser.json());
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT||4000;
 
+
+const articleRoutes = require("./src/routes/article.routes");
+app.use("/article", articleRoutes);
+const categoryRoutes = require("./src/routes/category.routes");
+app.use("/category", categoryRoutes);
 const userRoutes = require("./src/routes/user.routes");
 app.use("/user", userRoutes);
+const moviRoutes = require("./src/routes/movie.routes");
+app.use("/movi", moviRoutes);
 
 mongoDB()
   .then(() => {

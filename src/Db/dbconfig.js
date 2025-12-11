@@ -1,7 +1,9 @@
 const mongoose = require("mongoose");
 
-const collectionUrl =
-  process.env.MONGODB_URL + process.env.DB_NAME 
+ //const collectionUrl =
+ // process.env.MONGODB_URL + process.env.DB_NAME 
+
+ const collectionUrl = process.env.MONGODB_URL 
 
 const mongoDB = async () => {
   try {
